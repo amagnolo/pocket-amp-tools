@@ -85,9 +85,9 @@ ${alternates}
 <meta property="og:title" content="${esc(t.ogTitle)}">
 <meta property="og:description" content="${esc(t.ogDescription)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
+<meta property="og:image" content="${SITE}og-${lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(t.ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>`;

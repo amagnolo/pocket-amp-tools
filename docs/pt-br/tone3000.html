@@ -19,9 +19,9 @@
 <meta property="og:description" content="Busque no TONE3000 e mande capturas NAM e IRs para os slots do seu Pocket AMP com um app gratuito e de código aberto.">
 <meta property="og:url" content="https://vitoramaral10.github.io/pocket-amp-tools/pt-br/tone3000.html">
 <meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/tone3000-dark.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Pocket AMP Tools: a janela do editor de presets ao lado do ícone do app">
+<meta property="og:image:width" content="2200">
+<meta property="og:image:height" content="1520">
+<meta property="og:image:alt" content="A janela do TONE3000 no Pocket AMP Tools: busca, listas e tons com o botão Get">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
@@ -121,11 +121,13 @@
 <header class="bar">
   <nav class="wrap nav" aria-label="Site">
     <a class="brand" href="./"><img src="../icon.png" alt="" width="28" height="28">Pocket AMP Tools</a>
-    <a href="tone3000.html" aria-current="page">TONE3000</a>
-    <a href="ir-nam.html">IRs e NAM</a>
-    <a href="sincronizar.html">Sincronizar</a>
-    <a href="atualizar-firmware.html">Guia do firmware</a>
-    <a href="../tone3000.html" lang="en" hreflang="en">English</a>
+    <div class="nav-links">
+      <a href="tone3000.html" aria-current="page">TONE3000</a>
+      <a href="ir-nam.html">IRs e NAM</a>
+      <a href="sincronizar.html">Sincronizar</a>
+      <a href="atualizar-firmware.html">Guia do firmware</a>
+      <a href="../tone3000.html" lang="en" hreflang="en">English</a>
+    </div>
     <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Baixar</a>
   </nav>
 </header>
@@ -150,9 +152,11 @@
     </div>
   </div>
 
+  <nav class="wrap toc" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#pegar-uma-captura-passo-a-passo">Pegar uma captura, passo a passo</a></li><li><a href="#so-o-que-o-pedal-consegue-tocar">Só o que o pedal consegue tocar</a></li><li><a href="#capturas-com-a-caixa-junto">Capturas com a caixa junto</a></li><li><a href="#criadores-e-licencas">Criadores e licenças</a></li><li><a href="#sua-conta-e-sua-privacidade">Sua conta e sua privacidade</a></li><li><a href="#perguntas">Perguntas</a></li></ol></nav>
+
   <article class="wrap">
     <div class="prose">
-      <h2>Pegar uma captura, passo a passo</h2>
+      <h2 id="pegar-uma-captura-passo-a-passo">Pegar uma captura, passo a passo</h2>
       <ol>
         <li>Abra a seção <strong>Library</strong>. Acima dos seus arquivos de amplificador, clique em <strong>Get captures from TONE3000</strong>; acima dos IRs (aba <strong>Cabinets</strong>), em <strong>Get IRs from TONE3000</strong>.</li>
         <li>Na primeira vez, clique em <strong>Sign in with TONE3000</strong>. O app abre tone3000.com no navegador com um código curto; aprove lá com a sua conta. O app nunca vê a sua senha.</li>
@@ -162,24 +166,24 @@
         <li>Na seção <strong>Presets</strong>, escolha o modelo novo no bloco AMP ou CAB. A troca é ouvida na hora.</li>
       </ol>
 
-      <h2>Só o que o pedal consegue tocar</h2>
+      <h2 id="so-o-que-o-pedal-consegue-tocar">Só o que o pedal consegue tocar</h2>
       <p>O pedal roda uma rede pequena e fixa nos amplificadores, e uma captura <strong>A2</strong> já traz essa rede. Por isso, ao pegar capturas, as listas e a busca mostram só tons NAM A2; ao pegar IRs, só IRs. Uma linha abaixo da lista diz quantos tons ficaram de fora, para nada sumir sem aviso.</p>
       <p>Os IRs do TONE3000 vêm em vários formatos. O app converte cada um para o formato que o pedal aceita (44,1 kHz, mono, 24 bits, 2048 amostras) ao adicionar, e mantém byte a byte um arquivo que já esteja nesse formato. Mais sobre os dois no <a href="ir-nam.html">guia de IRs e capturas NAM</a>.</p>
 
-      <h2>Capturas com a caixa junto</h2>
+      <h2 id="capturas-com-a-caixa-junto">Capturas com a caixa junto</h2>
       <p>Muitos tons do TONE3000 são um amplificador capturado junto com a caixa, marcados como <em>amp-cab</em> (ou um rig inteiro). Tocados pelo bloco CAB do pedal, passariam por duas caixas e soariam abafados. O app lembra quais capturas são assim e desliga o bloco CAB quando você escolhe uma no editor, e também nos presets que já tocam aquele slot quando você a envia. Como em qualquer edição, nada fica gravado até você gravar os presets. Um <code>.nam</code> que você mesmo adiciona também é reconhecido quando o arquivo diz que inclui a caixa.</p>
 
-      <h2>Criadores e licenças</h2>
+      <h2 id="criadores-e-licencas">Criadores e licenças</h2>
       <p>Cada tom mostra quem fez, o que foi capturado e a licença, e a seta ao lado do <strong>Get</strong> abre a página dele em tone3000.com, onde dá para curtir, ler as notas e ver como dar o crédito. As capturas são trabalho de quem as fez: respeite a licença ao compartilhar uma gravação ou um preset feito com uma delas.</p>
 
-      <h2>Sua conta e sua privacidade</h2>
+      <h2 id="sua-conta-e-sua-privacidade">Sua conta e sua privacidade</h2>
       <ul>
         <li>O login é feito no próprio tone3000.com (login por código, OAuth). O app recebe uma chave da sua conta, nunca a senha.</li>
         <li>A chave fica no seu aparelho, legível só por você no Linux e no macOS, até você clicar em <strong>Sign out</strong>. Ela não vai para os seus outros aparelhos pela sincronização.</li>
         <li>Nada é baixado até você clicar em <strong>Get</strong>, e os arquivos não ficam guardados em lugar nenhum além da sua biblioteca.</li>
       </ul>
 
-      <h2>Perguntas</h2>
+      <h2 id="perguntas">Perguntas</h2>
       <details><summary>Preciso de conta no TONE3000?</summary>
         <p>Sim, uma gratuita: as listas, a busca e os downloads são da sua conta. Você continua podendo adicionar arquivos <code>.nam</code> e WAV conseguidos de outro jeito, com <strong>Add .nam files…</strong> e <strong>Add WAV files…</strong>.</p></details>
       <details><summary>Por que alguns tons não aparecem?</summary>

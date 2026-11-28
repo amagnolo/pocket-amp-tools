@@ -7,4 +7,6 @@ export default defineConfig({
   plugins: [react()],
   resolve: { alias: { "@": "/src" } },
   build: { outDir: "../docs", emptyOutDir: true },
+  // The demo reads the app's block list and icons from outside site/.
+  server: { fs: { allow: [".."] } },
 });

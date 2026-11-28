@@ -18,10 +18,10 @@
 <meta property="og:title" content="Celular e computador sincronizados">
 <meta property="og:description" content="A biblioteca do Pocket AMP, os backups e as notas dos presets em todos os seus aparelhos, sincronizados na sua rede, sem conta nem servidor.">
 <meta property="og:url" content="https://vitoramaral10.github.io/pocket-amp-tools/pt-br/sincronizar.html">
-<meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Pocket AMP Tools: a janela do editor de presets ao lado do ícone do app">
+<meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/og-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pocket AMP Tools: o título ao lado do editor de presets">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
@@ -113,11 +113,13 @@
 <header class="bar">
   <nav class="wrap nav" aria-label="Site">
     <a class="brand" href="./"><img src="../icon.png" alt="" width="28" height="28">Pocket AMP Tools</a>
-    <a href="tone3000.html">TONE3000</a>
-    <a href="ir-nam.html">IRs e NAM</a>
-    <a href="sincronizar.html" aria-current="page">Sincronizar</a>
-    <a href="atualizar-firmware.html">Guia do firmware</a>
-    <a href="../sync.html" lang="en" hreflang="en">English</a>
+    <div class="nav-links">
+      <a href="tone3000.html">TONE3000</a>
+      <a href="ir-nam.html">IRs e NAM</a>
+      <a href="sincronizar.html" aria-current="page">Sincronizar</a>
+      <a href="atualizar-firmware.html">Guia do firmware</a>
+      <a href="../sync.html" lang="en" hreflang="en">English</a>
+    </div>
     <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Baixar</a>
   </nav>
 </header>
@@ -133,9 +135,11 @@
     <p class="updated">Atualizado em <time datetime="2026-11-23">23 de novembro de 2026</time></p>
   </div>
 
+  <nav class="wrap toc" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#parear-dois-aparelhos">Parear dois aparelhos</a></li><li><a href="#o-que-sincroniza-e-o-que-nao-sincroniza">O que sincroniza e o que não sincroniza</a></li><li><a href="#quando-sincroniza">Quando sincroniza</a></li><li><a href="#privado-por-principio">Privado por princípio</a></li><li><a href="#se-os-aparelhos-nao-se-enxergam">Se os aparelhos não se enxergam</a></li><li><a href="#perguntas">Perguntas</a></li></ol></nav>
+
   <article class="wrap">
     <div class="prose">
-      <h2>Parear dois aparelhos</h2>
+      <h2 id="parear-dois-aparelhos">Parear dois aparelhos</h2>
       <ol>
         <li>Abra o app nos dois, no mesmo Wi-Fi ou na mesma rede.</li>
         <li>Em cada um, abra <strong>Sync devices</strong>: o botão de aparelhos no topo da janela, ou o menu (⋮) no celular. Ligue <strong>Keep my devices in sync</strong>.</li>
@@ -144,7 +148,7 @@
       </ol>
       <p>Isso é feito uma vez só para cada par de aparelhos. Para incluir um terceiro, pareie com cada um dos outros do mesmo jeito.</p>
 
-      <h2>O que sincroniza e o que não sincroniza</h2>
+      <h2 id="o-que-sincroniza-e-o-que-nao-sincroniza">O que sincroniza e o que não sincroniza</h2>
       <table>
         <thead><tr><th scope="col">Sincroniza</th><th scope="col">Fica em cada aparelho</th></tr></thead>
         <tbody>
@@ -155,17 +159,17 @@
       </table>
       <p>Os presets em si ficam no pedal, então cada aparelho lê de lá. Depois de parear, os aparelhos sincronizam alguns segundos depois de qualquer mudança, sem botão. Vale a última edição de cada item, e apagar um arquivo num aparelho apaga nos outros.</p>
 
-      <h2>Quando sincroniza</h2>
+      <h2 id="quando-sincroniza">Quando sincroniza</h2>
       <p>Sempre que o app está aberto nos dois aparelhos, na mesma rede. Com o app fechado nada sincroniza, e na próxima vez que os dois estiverem abertos eles se atualizam. No Android fica uma notificação enquanto a sincronização está ligada, para o celular continuar sincronizando com a tela apagada; ela some quando você fecha o app pela lista de recentes.</p>
 
-      <h2>Privado por princípio</h2>
+      <h2 id="privado-por-principio">Privado por princípio</h2>
       <ul>
         <li>Os aparelhos conversam direto entre si; nada passa pela internet nem pelo servidor de ninguém.</li>
         <li>Tudo vai criptografado de ponta a ponta (X25519 e ChaCha20-Poly1305). A conferência dos seis dígitos garante que nenhum outro aparelho da rede se meteu no meio durante o pareamento.</li>
         <li>Um aparelho que nunca foi pareado não recebe nada, e o que chega é conferido como um arquivo que você mesmo adiciona.</li>
       </ul>
 
-      <h2>Se os aparelhos não se enxergam</h2>
+      <h2 id="se-os-aparelhos-nao-se-enxergam">Se os aparelhos não se enxergam</h2>
       <ul>
         <li><strong>Linux:</strong> um firewall como o ufw ou o firewalld bloqueia os outros aparelhos. A página de sincronização avisa, e <strong>Let sync through</strong> libera a porta só para redes de casa e de escritório (endereços privados), depois de o sistema pedir a sua senha. Outros firewalls precisam da porta <strong>47913</strong> (TCP e UDP) liberada à mão.</li>
         <li><strong>Windows e macOS</strong> perguntam uma vez se o app pode usar a rede: permita.</li>
@@ -173,7 +177,7 @@
         <li>Os dois aparelhos precisam do app aberto com <strong>Keep my devices in sync</strong> ligado, e na mesma versão.</li>
       </ul>
 
-      <h2>Perguntas</h2>
+      <h2 id="perguntas">Perguntas</h2>
       <details><summary>Preciso de conta?</summary>
         <p>Não. O pareamento é entre os seus aparelhos, e nada fica guardado em outro lugar.</p></details>
       <details><summary>E se eu editar a nota do mesmo preset em dois aparelhos?</summary>

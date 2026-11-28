@@ -18,10 +18,10 @@
 <meta property="og:title" content="Carregar IRs e capturas NAM no Pocket AMP">
 <meta property="og:description" content="Envie impulse responses em WAV e capturas NAM do TONE3000 para os slots de CAB e AMP do pedal com um app gratuito e de código aberto.">
 <meta property="og:url" content="https://vitoramaral10.github.io/pocket-amp-tools/pt-br/ir-nam.html">
-<meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Pocket AMP Tools: a janela do editor de presets ao lado do ícone do app">
+<meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/og-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pocket AMP Tools: o título ao lado do editor de presets">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
@@ -121,11 +121,13 @@
 <header class="bar">
   <nav class="wrap nav" aria-label="Site">
     <a class="brand" href="./"><img src="../icon.png" alt="" width="28" height="28">Pocket AMP Tools</a>
-    <a href="tone3000.html">TONE3000</a>
-    <a href="ir-nam.html" aria-current="page">IRs e NAM</a>
-    <a href="sincronizar.html">Sincronizar</a>
-    <a href="atualizar-firmware.html">Guia do firmware</a>
-    <a href="../ir-nam.html" lang="en" hreflang="en">English</a>
+    <div class="nav-links">
+      <a href="tone3000.html">TONE3000</a>
+      <a href="ir-nam.html" aria-current="page">IRs e NAM</a>
+      <a href="sincronizar.html">Sincronizar</a>
+      <a href="atualizar-firmware.html">Guia do firmware</a>
+      <a href="../ir-nam.html" lang="en" hreflang="en">English</a>
+    </div>
     <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Baixar</a>
   </nav>
 </header>
@@ -141,9 +143,11 @@
     <p class="updated">Atualizado em <time datetime="2026-11-23">23 de novembro de 2026</time></p>
   </div>
 
+  <nav class="wrap toc" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#o-que-o-pedal-aceita">O que o pedal aceita</a></li><li><a href="#direto-do-tone3000">Direto do TONE3000</a></li><li><a href="#enviar-um-arquivo-para-o-pedal">Enviar um arquivo para o pedal</a></li><li><a href="#o-que-acontece-com-o-slot">O que acontece com o slot</a></li><li><a href="#por-bluetooth">Por Bluetooth</a></li><li><a href="#perguntas">Perguntas</a></li></ol></nav>
+
   <article class="wrap">
     <div class="prose">
-      <h2>O que o pedal aceita</h2>
+      <h2 id="o-que-o-pedal-aceita">O que o pedal aceita</h2>
       <table>
         <thead><tr><th scope="col"></th><th scope="col">Arquivo</th><th scope="col">Vai para</th></tr></thead>
         <tbody>
@@ -154,10 +158,10 @@
       <p>Um arquivo <code>.nam</code> A2 traz uma rede para cada tamanho. A menor, a Lite, é exatamente a rede que o pedal roda, então o app copia os pesos dela para o formato do pedal sem treinar nem converter nada. Arquivos <code>.nam</code> A1 e de qualquer outro formato não cabem no pedal e são recusados, com o motivo.</p>
       <p>O pedal aceita IR num formato só: 44,1 kHz, mono, 24 bits, 2048 amostras. Um WAV em qualquer outro formato (outra taxa de amostragem, estéreo, 16 ou 32 bits, float, mais longo ou mais curto) é convertido quando você adiciona: misturado em mono, reamostrado, cortado em 2048 amostras com um fade curto ou completado com silêncio, e mantido no mesmo nível, a não ser que fosse clipar. Um arquivo que já esteja no formato do pedal fica igual, byte a byte. Pelo código do firmware, ele parece guardar só as primeiras 1024 das 2048 amostras de um IR.</p>
 
-      <h2>Direto do TONE3000</h2>
+      <h2 id="direto-do-tone3000">Direto do TONE3000</h2>
       <p>Não precisa baixar arquivos na mão: <strong>Get captures from TONE3000</strong> e <strong>Get IRs from TONE3000</strong>, na Library, buscam e navegam no <a href="https://www.tone3000.com">TONE3000</a> dentro do app e colocam o que você escolher na biblioteca, já conferido. Capturas feitas junto com a caixa (<em>amp-cab</em>) desligam o bloco CAB onde tocam. Veja o <a href="tone3000.html">guia do TONE3000</a>.</p>
 
-      <h2>Enviar um arquivo para o pedal</h2>
+      <h2 id="enviar-um-arquivo-para-o-pedal">Enviar um arquivo para o pedal</h2>
       <ol>
         <li>Conecte o pedal com um cabo USB de dados e abra o Pocket AMP Tools.</li>
         <li>Abra a seção <strong>Library</strong> e adicione os seus arquivos pelo botão no topo (<strong>Add .nam files…</strong> em <strong>Amps</strong>, <strong>Add WAV files…</strong> em <strong>Cabinets</strong>), ou pegue do TONE3000 pelo botão logo abaixo. Eles são copiados para <code>Documents/Pocket AMP Tools/Library</code>, então os originais podem sair de onde estão. Com a <a href="sincronizar.html">sincronização</a> ligada, os seus outros aparelhos também recebem.</li>
@@ -165,14 +169,14 @@
         <li>Na seção <strong>Presets</strong>, escolha o modelo novo no bloco AMP ou CAB. Os modelos que você enviou aparecem com o próprio nome, e a troca é ouvida na hora.</li>
       </ol>
 
-      <h2>O que acontece com o slot</h2>
+      <h2 id="o-que-acontece-com-o-slot">O que acontece com o slot</h2>
       <p>O envio grava na memória flash do pedal e continua lá depois de desligar. O que estava no slot se perde de vez: o firmware V1.05 não tem como ler um IR ou uma captura de volta do pedal. Por isso a biblioteca registra qual arquivo foi para qual slot, e o slot mostra isso. Slots preenchidos de fábrica ou por outro app não têm arquivo associado.</p>
       <p>Antes de sobrescrever um slot de fábrica de que você gosta, escolha outro: o som de fábrica não pode ser salvo antes.</p>
 
-      <h2>Por Bluetooth</h2>
+      <h2 id="por-bluetooth">Por Bluetooth</h2>
       <p>No Android e no Linux o app também alcança o pedal por Bluetooth. Ler, editar e gravar presets pelo rádio foi conferido num pedal; enviar um IR ou uma captura assim ainda não foi testado em um, então prefira o cabo para a biblioteca e <a href="https://github.com/vitoramaral10/pocket-amp-tools/issues/new/choose">conte para a gente</a> se o Bluetooth funcionou com você.</p>
 
-      <h2>Perguntas</h2>
+      <h2 id="perguntas">Perguntas</h2>
       <details><summary>Onde consigo capturas?</summary>
         <p>O <a href="https://www.tone3000.com">TONE3000</a> hospeda capturas NAM gratuitas de amplificadores e pedais, e o app mostra o TONE3000 dentro da Library, listando só as capturas A2 que o pedal consegue tocar. Veja o <a href="tone3000.html">guia do TONE3000</a>.</p></details>
       <details><summary>O meu IR é de 48 kHz, ou estéreo. Funciona?</summary>

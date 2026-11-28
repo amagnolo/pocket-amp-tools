@@ -18,10 +18,10 @@
 <meta property="og:title" content="Update the Pocket AMP firmware on Mac, Linux, Windows or Android">
 <meta property="og:description" content="M-VAVE's updater runs only on Windows. This free app updates the pedal from any system and keeps your presets.">
 <meta property="og:url" content="https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html">
-<meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Pocket AMP Tools: the preset editor window next to the app icon">
+<meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pocket AMP Tools: the headline next to the preset editor">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -121,11 +121,13 @@
 <header class="bar">
   <nav class="wrap nav" aria-label="Site">
     <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28">Pocket AMP Tools</a>
-    <a href="tone3000.html">TONE3000</a>
-    <a href="ir-nam.html">IRs and NAM</a>
-    <a href="sync.html">Sync</a>
-    <a href="firmware-update.html" aria-current="page">Firmware guide</a>
-    <a href="pt-br/atualizar-firmware.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+    <div class="nav-links">
+      <a href="tone3000.html">TONE3000</a>
+      <a href="ir-nam.html">IRs and NAM</a>
+      <a href="sync.html">Sync</a>
+      <a href="firmware-update.html" aria-current="page">Firmware guide</a>
+      <a href="pt-br/atualizar-firmware.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+    </div>
     <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Download</a>
   </nav>
 </header>
@@ -141,9 +143,11 @@
     <p class="updated">Updated <time datetime="2026-11-23">November 23, 2026</time></p>
   </div>
 
+  <nav class="wrap toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#before-you-start">Before you start</a></li><li><a href="#install-the-app">Install the app</a></li><li><a href="#update-step-by-step">Update, step by step</a></li><li><a href="#will-i-lose-my-presets">Will I lose my presets?</a></li><li><a href="#donner-pocket-amp-coolmusic-pixie1-new-bee-sk17">Donner Pocket AMP, Coolmusic PIXIE1, New Bee SK17</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#after-the-update">After the update</a></li></ol></nav>
+
   <article class="wrap">
     <div class="prose">
-      <h2>Before you start</h2>
+      <h2 id="before-you-start">Before you start</h2>
       <ul>
         <li><strong>A USB data cable.</strong> Many USB cables only charge. If the app finds no pedal, the cable is the first thing to change. On a phone you need a USB OTG cable.</li>
         <li><strong>A charged pedal.</strong> The update takes about two minutes and the pedal must stay on.</li>
@@ -151,7 +155,7 @@
         <li><strong>No driver.</strong> The pedal is a standard USB-MIDI device.</li>
       </ul>
 
-      <h2>Install the app</h2>
+      <h2 id="install-the-app">Install the app</h2>
       <table>
         <thead><tr><th scope="col">System</th><th scope="col">How to run</th></tr></thead>
         <tbody>
@@ -162,7 +166,7 @@
         </tbody>
       </table>
 
-      <h2>Update, step by step</h2>
+      <h2 id="update-step-by-step">Update, step by step</h2>
       <ol>
         <li>Connect the pedal with the data cable and turn it on.</li>
         <li>Open Pocket AMP Tools. It detects the pedal and shows the installed version.</li>
@@ -173,10 +177,10 @@
       </ol>
       <p>To check the installed version on the pedal itself, hold <strong>Home</strong> and press <strong>&gt;</strong>.</p>
 
-      <h2>Will I lose my presets?</h2>
+      <h2 id="will-i-lose-my-presets">Will I lose my presets?</h2>
       <p>A firmware update can overwrite some presets and their EQ. That is why the app takes a backup before it starts and offers to restore it afterwards. The backup is a plain JSON file in <code>Documents/Pocket AMP Tools</code>, listed in the <strong>Backups</strong> section, and you can save one yourself at any time.</p>
 
-      <h2>Donner Pocket AMP, Coolmusic PIXIE1, New Bee SK17</h2>
+      <h2 id="donner-pocket-amp-coolmusic-pixie1-new-bee-sk17">Donner Pocket AMP, Coolmusic PIXIE1, New Bee SK17</h2>
       <p>These are the same pedal under another name, and owners of each one have updated theirs to V1.05 with this app. Two things to know before you do:</p>
       <ul>
         <li>Afterwards the pedal reports itself as a Pocket AMP, and there may be no firmware of the original brand to go back to. The app asks for a separate confirmation for this.</li>
@@ -184,7 +188,7 @@
       </ul>
       <p>A pedal sold under a name the app does not know is never updated, because a different pedal that speaks the same protocol would be bricked by this firmware. <a href="https://github.com/vitoramaral10/pocket-amp-tools/issues/new/choose">Report yours on GitHub</a> to get it listed.</p>
 
-      <h2>If something goes wrong</h2>
+      <h2 id="if-something-goes-wrong">If something goes wrong</h2>
       <details><summary>The app finds no pedal</summary>
         <p>Try another cable (many are charge-only) and another USB port, and make sure no other app has the MIDI port open. On Windows only one app can open a MIDI device at a time.</p></details>
       <details><summary>It says the pedal already runs this version</summary>
@@ -194,7 +198,7 @@
       <details><summary>Where does the firmware come from?</summary>
         <p>From M-VAVE. The app downloads the official file and checks the package, the pedal's identity and every packet before anything is written. It does not ship or modify the firmware.</p></details>
 
-      <h2>After the update</h2>
+      <h2 id="after-the-update">After the update</h2>
       <p>The same app <a href="./">edits your presets live</a>, gets amp captures and IRs <a href="tone3000.html">from TONE3000</a>, <a href="ir-nam.html">loads your own files</a> into the pedal and <a href="sync.html">keeps your devices in sync</a>. It also tells you when a new version of the app is out.</p>
     </div>
   </article>

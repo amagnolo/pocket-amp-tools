@@ -18,10 +18,10 @@
 <meta property="og:title" content="Keep your phone and computer in sync">
 <meta property="og:description" content="Your Pocket AMP library, backups and preset notes on every device, synced on your own network with no account or server.">
 <meta property="og:url" content="https://vitoramaral10.github.io/pocket-amp-tools/sync.html">
-<meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Pocket AMP Tools: the preset editor window next to the app icon">
+<meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pocket AMP Tools: the headline next to the preset editor">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -113,11 +113,13 @@
 <header class="bar">
   <nav class="wrap nav" aria-label="Site">
     <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28">Pocket AMP Tools</a>
-    <a href="tone3000.html">TONE3000</a>
-    <a href="ir-nam.html">IRs and NAM</a>
-    <a href="sync.html" aria-current="page">Sync</a>
-    <a href="firmware-update.html">Firmware guide</a>
-    <a href="pt-br/sincronizar.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+    <div class="nav-links">
+      <a href="tone3000.html">TONE3000</a>
+      <a href="ir-nam.html">IRs and NAM</a>
+      <a href="sync.html" aria-current="page">Sync</a>
+      <a href="firmware-update.html">Firmware guide</a>
+      <a href="pt-br/sincronizar.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+    </div>
     <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Download</a>
   </nav>
 </header>
@@ -133,9 +135,11 @@
     <p class="updated">Updated <time datetime="2026-11-23">November 23, 2026</time></p>
   </div>
 
+  <nav class="wrap toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#pair-two-devices">Pair two devices</a></li><li><a href="#what-syncs-and-what-does-not">What syncs, and what does not</a></li><li><a href="#when-it-syncs">When it syncs</a></li><li><a href="#private-by-design">Private by design</a></li><li><a href="#if-the-devices-do-not-see-each-other">If the devices do not see each other</a></li><li><a href="#questions">Questions</a></li></ol></nav>
+
   <article class="wrap">
     <div class="prose">
-      <h2>Pair two devices</h2>
+      <h2 id="pair-two-devices">Pair two devices</h2>
       <ol>
         <li>Open the app on both, on the same Wi-Fi or network.</li>
         <li>On each, open <strong>Sync devices</strong>: the devices button at the top of the window, or the menu (⋮) on a phone. Turn on <strong>Keep my devices in sync</strong>.</li>
@@ -144,7 +148,7 @@
       </ol>
       <p>That is needed once per pair of devices. To add a third device, pair it with each of the others the same way.</p>
 
-      <h2>What syncs, and what does not</h2>
+      <h2 id="what-syncs-and-what-does-not">What syncs, and what does not</h2>
       <table>
         <thead><tr><th scope="col">Syncs</th><th scope="col">Stays on each device</th></tr></thead>
         <tbody>
@@ -155,17 +159,17 @@
       </table>
       <p>The presets themselves live in the pedal, so each device reads them from it. After pairing, the devices sync a few seconds after any change, with no button to press. The last edit of each item wins, and deleting a file on one device deletes it on the others.</p>
 
-      <h2>When it syncs</h2>
+      <h2 id="when-it-syncs">When it syncs</h2>
       <p>Whenever the app is open on both devices, on the same network. With the app closed nothing syncs, and the next time both are open they catch up. On Android a notification stays up while sync is on, so the phone keeps syncing with the screen off; it goes away when you close the app from the recent apps.</p>
 
-      <h2>Private by design</h2>
+      <h2 id="private-by-design">Private by design</h2>
       <ul>
         <li>The devices talk directly to each other; nothing goes through the internet or anyone's server.</li>
         <li>Everything is encrypted end to end (X25519 and ChaCha20-Poly1305). The six-digit check makes sure no other device on the network sits in the middle while pairing.</li>
         <li>A device that was never paired gets nothing, and what arrives is checked like a file you add yourself.</li>
       </ul>
 
-      <h2>If the devices do not see each other</h2>
+      <h2 id="if-the-devices-do-not-see-each-other">If the devices do not see each other</h2>
       <ul>
         <li><strong>Linux:</strong> a firewall such as ufw or firewalld blocks other devices. The Sync page says so and <strong>Let sync through</strong> opens the port to home and office networks only (private addresses), after the system asks for your password. Any other firewall needs port <strong>47913</strong> (TCP and UDP) allowed by hand.</li>
         <li><strong>Windows and macOS</strong> ask once whether the app may use the network: allow it.</li>
@@ -173,7 +177,7 @@
         <li>Both devices need the app open with <strong>Keep my devices in sync</strong> on, and the same version of the app.</li>
       </ul>
 
-      <h2>Questions</h2>
+      <h2 id="questions">Questions</h2>
       <details><summary>Do I need an account?</summary>
         <p>No. Pairing is between your devices, and nothing is stored anywhere else.</p></details>
       <details><summary>What happens if I edit the same preset note on two devices?</summary>

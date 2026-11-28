@@ -19,9 +19,9 @@
 <meta property="og:description" content="Search TONE3000 and send its NAM captures and IRs to your Pocket AMP's slots with a free, open source app.">
 <meta property="og:url" content="https://vitoramaral10.github.io/pocket-amp-tools/tone3000.html">
 <meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/tone3000-dark.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Pocket AMP Tools: the preset editor window next to the app icon">
+<meta property="og:image:width" content="2200">
+<meta property="og:image:height" content="1520">
+<meta property="og:image:alt" content="The TONE3000 window in Pocket AMP Tools: search, lists and tones with a Get button">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -129,11 +129,13 @@
 <header class="bar">
   <nav class="wrap nav" aria-label="Site">
     <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28">Pocket AMP Tools</a>
-    <a href="tone3000.html" aria-current="page">TONE3000</a>
-    <a href="ir-nam.html">IRs and NAM</a>
-    <a href="sync.html">Sync</a>
-    <a href="firmware-update.html">Firmware guide</a>
-    <a href="pt-br/tone3000.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+    <div class="nav-links">
+      <a href="tone3000.html" aria-current="page">TONE3000</a>
+      <a href="ir-nam.html">IRs and NAM</a>
+      <a href="sync.html">Sync</a>
+      <a href="firmware-update.html">Firmware guide</a>
+      <a href="pt-br/tone3000.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+    </div>
     <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Download</a>
   </nav>
 </header>
@@ -158,9 +160,11 @@
     </div>
   </div>
 
+  <nav class="wrap toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#get-a-capture-step-by-step">Get a capture, step by step</a></li><li><a href="#only-what-the-pedal-can-play">Only what the pedal can play</a></li><li><a href="#captures-with-their-cabinet">Captures with their cabinet</a></li><li><a href="#creators-and-licenses">Creators and licenses</a></li><li><a href="#your-account-and-privacy">Your account and privacy</a></li><li><a href="#questions">Questions</a></li></ol></nav>
+
   <article class="wrap">
     <div class="prose">
-      <h2>Get a capture, step by step</h2>
+      <h2 id="get-a-capture-step-by-step">Get a capture, step by step</h2>
       <ol>
         <li>Open the <strong>Library</strong> section. Above your amp files, click <strong>Get captures from TONE3000</strong>; above your IRs (the <strong>Cabinets</strong> tab), <strong>Get IRs from TONE3000</strong>.</li>
         <li>The first time, click <strong>Sign in with TONE3000</strong>. The app opens tone3000.com in your browser with a short code; approve it there with your account. The app never sees your password.</li>
@@ -170,24 +174,24 @@
         <li>In the <strong>Presets</strong> section, choose the new model in the AMP or CAB block. You hear it live.</li>
       </ol>
 
-      <h2>Only what the pedal can play</h2>
+      <h2 id="only-what-the-pedal-can-play">Only what the pedal can play</h2>
       <p>The pedal runs one small, fixed network for its amps, and an <strong>A2</strong> capture already contains it. So when you get captures, the lists and the search show only A2 NAM tones; when you get IRs, only IR tones. A line under the list says how many tones were left out, so nothing disappears without a word.</p>
       <p>IRs on TONE3000 come in many shapes. The app converts each one to the format the pedal takes (44.1 kHz, mono, 24-bit, 2048 samples) as it adds it, and keeps a file already in that format byte for byte. More on both in the <a href="ir-nam.html">IR and NAM guide</a>.</p>
 
-      <h2>Captures with their cabinet</h2>
+      <h2 id="captures-with-their-cabinet">Captures with their cabinet</h2>
       <p>Many tones on TONE3000 are an amp captured together with its cabinet, marked <em>amp-cab</em> (or a whole rig). Played through the pedal's own CAB block, they would go through two cabinets and sound boxy. The app remembers which captures those are, and turns the CAB block off when you pick one in the editor, and in the presets that already play its slot when you send it. As with any edit, nothing is stored until you write the presets. A <code>.nam</code> you add yourself is recognized too when its file says it holds a cabinet.</p>
 
-      <h2>Creators and licenses</h2>
+      <h2 id="creators-and-licenses">Creators and licenses</h2>
       <p>Every tone shows who made it, what was captured and its license, and the arrow next to <strong>Get</strong> opens its page on tone3000.com, where you can like it, read its notes and see how to credit it. Captures are the work of their creators: respect the license if you share a recording or a preset made with one.</p>
 
-      <h2>Your account and privacy</h2>
+      <h2 id="your-account-and-privacy">Your account and privacy</h2>
       <ul>
         <li>You sign in on tone3000.com itself (OAuth device sign-in). The app gets a key to your account, never your password.</li>
         <li>The key stays on your device, readable only by you on Linux and macOS, until you click <strong>Sign out</strong>. It is not synced to your other devices.</li>
         <li>Nothing is downloaded until you click <strong>Get</strong>, and files are not kept anywhere but your library.</li>
       </ul>
 
-      <h2>Questions</h2>
+      <h2 id="questions">Questions</h2>
       <details><summary>Do I need a TONE3000 account?</summary>
         <p>Yes, a free one: the lists, the search and the downloads are those of your account. You can still add <code>.nam</code> and WAV files you got any other way with <strong>Add .nam files…</strong> and <strong>Add WAV files…</strong>.</p></details>
       <details><summary>Why are some tones missing from the lists?</summary>

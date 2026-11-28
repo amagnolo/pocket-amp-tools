@@ -75,6 +75,7 @@ pre code { background: none; padding: 0; }
 .nav .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: var(--fg); font: 800 1.05rem/1 var(--display); font-stretch: 112%; box-shadow: none; }
 .nav .brand[aria-current] { box-shadow: none; }
 .nav .brand img { width: 28px; height: 28px; border-radius: 7px; }
+.nav-links { display: flex; gap: 4px 22px; align-items: center; }
 
 /* Buttons: footswitch-like, a physical press */
 .btn {
@@ -101,26 +102,6 @@ pre code { background: none; padding: 0; }
 .shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
 .phone { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 30px; border: 1px solid var(--line); box-shadow: var(--shadow); }
 
-/* The signal chain: the one memorable thing on the page */
-.chain { margin: clamp(48px, 7vw, 88px) 0 0; padding: 28px 0 32px; border-block: 1px solid var(--line); }
-.chain figcaption { font-size: .9375rem; color: var(--fg-muted); max-width: 60ch; margin-bottom: 20px; }
-.chain ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; position: relative; }
-.chain ol::before { content: ""; position: absolute; left: 4%; right: 4%; top: 38px; height: 3px; border-radius: 2px; background: var(--line); }
-.chain li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin: 0; }
-.block {
-  position: relative; display: grid; place-items: center; width: 100%; max-width: 120px; height: 76px;
-  border-radius: 14px; background: var(--raised); border: 1px solid var(--line); box-shadow: var(--shadow);
-  font: 800 1.35rem/1 var(--display); font-stretch: 125%; letter-spacing: .02em;
-}
-.block::after { content: ""; position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-.chain .on .block::after { background: var(--led); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--led) 60%, transparent); }
-.chain .on .block { border-color: color-mix(in srgb, var(--led) 70%, var(--line)); }
-.chain small { font-size: .875rem; line-height: 1.35; color: var(--fg-muted); max-width: 16ch; }
-.chain .on small { color: var(--fg); font-weight: 600; }
-/* One moment per visit: the two loadable slots light up in signal order */
-.motion .chain .on .block::after { animation: led-on .5s var(--ease-out) both; animation-delay: .5s; }
-.motion .chain .on:last-child .block::after { animation-delay: .85s; }
-@keyframes led-on { from { background: var(--line); box-shadow: none; } }
 
 /* Sections */
 main > section { padding-block: clamp(64px, 9vw, 112px); }
@@ -130,13 +111,8 @@ main > section + section { border-top: 1px solid var(--line); }
 .features li { margin: 0; padding-left: 18px; border-left: 3px solid var(--line); }
 .features li.key { border-left-color: var(--led); }
 .features p { margin: 0; color: var(--fg-muted); }
-.names { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 0 0 24px; }
-.names div { background: var(--raised); padding: 20px 22px; }
-/* React Bits SpotlightCard sets its own surface inline; the panel's tokens win here. */
-.names .spotlight-card {
-  --spotlight-card-surface: var(--raised) !important; --spotlight-card-border: transparent !important;
-  --spotlight-card-shadow: none !important; border-radius: 0;
-}
+.names { display: grid; gap: 12px; margin: 0 0 24px; }
+.names .spotlight-card { border-radius: 14px; padding: 20px 22px; }
 .names dt { font: 800 1.3rem/1.15 var(--display); font-stretch: 112%; margin-bottom: 6px; }
 .names dd { margin: 0; color: var(--fg-muted); font-size: .9375rem; }
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
@@ -187,11 +163,108 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 20px;
 }
 @media (max-width: 700px) {
   .bar { position: static; }
-  .nav { gap: 2px 16px; }
-  .nav .brand { flex-basis: 100%; margin-bottom: 4px; }
-  .nav .btn { margin-left: auto; }
-  .chain ol { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; }
-  .chain ol::before { display: none; }
+  .nav { gap: 0 12px; padding-bottom: 0; }
+  .nav-links {
+    order: 3; flex-basis: 100%; gap: 20px; overflow-x: auto; white-space: nowrap; padding-block: 4px 8px;
+    scrollbar-width: none; mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
   .faq details:first-child { border-top: 1px solid var(--line); }
 }
+/* Hero: the rotating pedal name */
+.rotate { font: 700 clamp(1.15rem, 2vw, 1.4rem)/1.3 var(--display); font-stretch: 108%; margin: -8px 0 20px; display: flex; flex-wrap: wrap; gap: 0 .3em; align-items: baseline; }
+.rotate-name { color: var(--link); overflow: hidden; display: inline-flex; }
+
+/* The editor demo: the pedal's chain and a block's model and knobs, as in the app */
+.pedal {
+  margin: 0; border-radius: 22px; padding: 18px; background: var(--raised); border: 1px solid var(--line);
+  box-shadow: var(--shadow); display: grid; gap: 16px;
+}
+.pedal-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font: 800 1.1rem/1.2 var(--display); font-stretch: 110%; }
+.pedal-note { font: 400 .8125rem/1.4 var(--text); color: var(--fg-muted); }
+.pedal-chain { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.pedal-chain button {
+  position: relative; display: grid; justify-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--sunk); color: var(--fg-muted); cursor: pointer;
+  font: 800 .8125rem/1 var(--display); font-stretch: 115%;
+  transition: background-color .2s var(--ease-out), color .2s var(--ease-out), transform .16s var(--ease-out);
+}
+.pedal-chain button:active { transform: scale(.96); }
+.pedal-chain button[aria-selected="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+.pedal-chain .has-files::after {
+  content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--led); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--led) 70%, transparent);
+}
+.pedal-icon svg { width: 22px; height: 22px; display: block; }
+.pedal-panel { border-radius: 14px; background: var(--sunk); padding: 16px; display: grid; gap: 14px; border-top: 3px solid var(--block); transition: border-color .25s var(--ease-out); }
+.pedal-model { display: grid; gap: 6px; font-size: .8125rem; color: var(--fg-muted); }
+.pedal-model select {
+  font: 700 1rem/1.2 var(--text); color: var(--fg); background: var(--raised); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 12px; min-height: 44px;
+}
+.pedal-knobs { display: grid; gap: 10px; }
+.pedal-knob { display: grid; grid-template-columns: 7.5rem 1fr 2.5rem; gap: 12px; align-items: center; font-size: .875rem; }
+.pedal-knob output { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg-muted); }
+.pedal-knob input { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; width: 100%; cursor: pointer; }
+.pedal-knob input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--block) var(--v), var(--line) var(--v)); }
+.pedal-knob input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--block) var(--v), var(--line) var(--v)); }
+.pedal-knob input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--block); border: 2px solid var(--raised); box-shadow: 0 1px 3px rgb(0 0 0 / .3); }
+.pedal-knob input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--block); border: 2px solid var(--raised); }
+.pedal-files { margin: 0; font-size: .875rem; color: var(--fg-muted); }
+
+/* The four names, passing by */
+.strip { border-block: 1px solid var(--line); padding-block: 14px; margin-top: clamp(48px, 7vw, 88px); overflow: hidden; }
+.strip-text { font: 800 clamp(1.4rem, 3vw, 2.2rem)/1.1 var(--display); font-stretch: 125%; color: var(--fg-muted); letter-spacing: .01em; }
+.strip .scroller span { padding-right: .4em; }
+
+/* Feature sections */
+.feature { display: grid; gap: 40px; align-items: center; }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0; }
+.slots div { border-top: 3px solid var(--led); padding-top: 12px; }
+.slots dt { font: 800 clamp(2.2rem, 5vw, 3.2rem)/1 var(--display); font-stretch: 112%; }
+.slots dd { margin: 6px 0 0; font-size: .9375rem; color: var(--fg-muted); }
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Owners' words */
+.quotes { display: grid; gap: 48px; }
+.quote { margin: 0; }
+.quote-text { margin: 0 0 14px; font: 700 clamp(1.4rem, 2.6vw, 2rem)/1.25 var(--display); font-stretch: 105%; max-width: 32ch; }
+.quote figcaption { color: var(--fg-muted); font-size: .9375rem; }
+.quote figcaption strong { color: var(--fg); }
+
+/* The rest of the features */
+.more { display: grid; gap: 16px; }
+.more .spotlight-card, .names .spotlight-card {
+  --spotlight-card-surface: var(--raised) !important; --spotlight-card-border: var(--line) !important;
+  --spotlight-card-shadow: none !important;
+}
+.more .spotlight-card { border-radius: 16px; padding: 22px; }
+.more p { margin: 0; color: var(--fg-muted); }
+
+/* Closing call to action */
+.closing { text-align: center; display: grid; justify-items: center; gap: 24px; }
+.closing-line { font: 800 clamp(1.8rem, 4vw, 3rem)/1.05 var(--display); font-stretch: 115%; max-width: 20ch; margin: 0; text-wrap: balance; }
+.btn-star.star-border { padding: 12px 26px; min-height: 48px; font-weight: 700; }
+
+@media (min-width: 880px) {
+  .feature { grid-template-columns: 2fr 3fr; }
+  .quotes { grid-template-columns: 1fr 1fr; }
+  .more { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .pedal { padding: 12px; }
+  .pedal-chain { gap: 5px; }
+  .pedal-chain button { font-size: .6875rem; padding-inline: 2px; }
+  .pedal-knob { grid-template-columns: 5.5rem 1fr 2rem; gap: 8px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; animation: none !important; } }
+
+/* Guides: what the page covers, before it starts */
+.toc { padding-block: 24px 8px; }
+.toc p { font-weight: 700; margin: 0 0 8px; }
+.toc ol { display: flex; flex-wrap: wrap; gap: 6px 10px; list-style: none; padding: 0; margin: 0; }
+.toc li { margin: 0; }
+.toc a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--fg); background: var(--raised); font-size: .9375rem; }
+.toc a:hover { border-color: var(--link); }
+.quote-text.scroll-reveal { margin: 0 0 14px; }
+.quote-text .scroll-reveal-text { font: inherit; line-height: 1.22; }

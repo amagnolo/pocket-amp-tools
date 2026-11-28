@@ -19,7 +19,7 @@ export const content = {
     ogTitle: "Edit and update your Pocket AMP, whatever brand is on it",
     ogDescription:
       "Free, open source preset editor and firmware updater for the M-VAVE and Donner Pocket AMP, the Coolmusic PIXIE1 and the New Bee SK17. macOS, Linux, Windows and Android.",
-    ogAlt: "Pocket AMP Tools: the preset editor window next to the app icon",
+    ogAlt: "Pocket AMP Tools: the headline next to the preset editor",
     skip: "Skip to content",
     nav: [
       ["tone3000.html", "TONE3000"],
@@ -41,18 +41,35 @@ export const content = {
     source: "Source on GitHub",
     systemsLabel: "Systems",
     systems: ["Windows 10 and 11", "macOS 11+", "Linux x64 (AppImage)", "Android 8+ (APK)"],
-    shotAlt:
-      "Pocket AMP Tools window: the preset editor with the 80 presets, the signal chain, and the open block's model and knobs, played live on the pedal",
-    chainCaption:
-      "A preset is six effect blocks in a chain, plus an EQ. Pocket AMP Tools edits every block live, and fills two of them with your own sound files.",
-    chain: [
-      ["FX", "Gate, boost, compressor, drive"],
-      ["AMP", "Amp models, or your NAM captures in 20 slots", true],
-      ["MOD", "Chorus, phaser, tremolo"],
-      ["DLY", "Delay"],
-      ["REV", "Reverb"],
-      ["CAB", "Cabinets, or your IRs in 20 slots", true],
+    rotatePrefix: "Made for the",
+    rotate: ["M-VAVE Pocket AMP", "Donner Pocket AMP", "Coolmusic PIXIE1", "New Bee SK17"],
+    demo: {
+      title: "Try the editor",
+      note: "A demo with the pedal's real models. Nothing is sent anywhere.",
+      chainLabel: "Signal chain",
+      model: (n) => `Model, ${n} to choose from`,
+      live: "In the app, each knob plays on the pedal as you turn it, and nothing is stored until you write the preset.",
+      files: {
+        AMP: "Or one of your NAM captures: the app sends it to any of the 20 AMP slots.",
+        CAB: "Or one of your IRs: the app sends it to any of the 20 CAB slots.",
+      },
+    },
+    proofTitle: "What owners say",
+    quotes: [
+      {
+        text: "Very powerful yet easy to use. Not only open source but open formats. This is already better than the official tools from M-VAVE.",
+        who: "Alessandro",
+        role: "tester and contributor",
+        href: REPO + "/discussions/53",
+      },
+      {
+        text: "This has been an incredible find. Thank you very much for bringing open source software to our little amps.",
+        who: "Hiperreality",
+        role: "Pocket AMP owner",
+        href: REPO + "/discussions/90",
+      },
     ],
+    quoteSource: "Read it on GitHub",
     namesTitle: "One pedal, four names",
     names: [
       ["M-VAVE Pocket AMP", "The pedal the app was built on."],
@@ -69,36 +86,22 @@ export const content = {
     ),
     affiliation:
       "Pocket AMP Tools is a community tool, not affiliated with M-VAVE, Donner, Coolmusic or New Bee. It installs the official firmware file published by M-VAVE and does not ship the firmware itself.",
-    featuresTitle: "What it does",
-    features: [
-      ["Preset editor, heard live", <>Volume, signal chain, every block's model and knobs, and the EQ. Each change plays on the pedal as you make it, and nothing is stored until you write it.</>, true],
-      ["Firmware update with a safety net", <>The official file from M-VAVE, checked before it is sent, with your presets backed up first and restored after. The app tells you when your pedal is already up to date.</>, true],
-      ["Your own IRs and amp captures", <>Send impulse responses to the 20 CAB slots and A2 <code>.nam</code> captures to the 20 AMP slots. A WAV in any shape is converted for the pedal. <a href="ir-nam.html">IR and NAM guide</a></>],
-      ["TONE3000 inside the app", <>Search TONE3000, browse what is trending, your favorites and downloads, and get a capture or an IR with one click. <a href="tone3000.html">TONE3000 guide</a></>],
-      ["Names, ratings and filters", <>Give each preset a name, a description, labels and stars, then filter the list. Keyboard shortcuts cover the whole editor.</>],
-      ["Backups you can read", <>A backup is a plain JSON file with every knob by name, plus each preset's name, labels and rating. One is taken before each firmware update.</>],
-      ["Phone and computer in step", <>Pair your devices once; while the app is open on both, the library, backups and preset notes follow each other on your network. No account, no server. <a href="sync.html">How sync works</a></>],
+    editorTitle: "Every block, heard live",
+    editorBody: <>Volume, signal chain, every block's model and knobs, and the EQ, on a computer or a phone. Each change plays on the pedal as you make it, and nothing is stored until you write it. Give each preset a name, a description, labels and stars, then filter the list; keyboard shortcuts cover the whole editor.</>,
+    shotAlt: "Pocket AMP Tools window: the preset editor with the 80 presets, the signal chain, and the open block's model and knobs",
+    soundsTitle: "Your captures and IRs, or TONE3000's",
+    soundsBody: <>Send A2 <code>.nam</code> amp captures and impulse responses to the pedal's slots. A WAV in any shape is converted for the pedal, and the app remembers which file went where. Or sign in to <a href="https://www.tone3000.com">TONE3000</a> from the Library and get free captures and IRs with one click: only what the pedal can play is listed, and amp-cab captures turn the CAB block off so the sound does not go through two cabinets.</>,
+    slots: [[20, "AMP slots for NAM captures"], [20, "CAB slots for IRs"], [80, "presets on the pedal"]],
+    soundsLinks: [["ir-nam.html", "IR and NAM guide"], ["tone3000.html", "TONE3000 guide"]],
+    t3kAlt:
+      "TONE3000 inside Pocket AMP Tools on a phone: the search box, the Trending, Latest, Favorites, Downloaded and Mine lists, and tones with their creator, kind and license, each with a Get button (example tones)",
+    moreTitle: "And the rest",
+    more: [
+      ["Backups you can read", <>A plain JSON file with every knob by name, plus each preset's name, labels and rating. One is taken before each firmware update.</>],
+      ["Phone and computer in step", <>Pair once; while the app is open on both, the library, backups and preset notes follow each other on your network. No account, no server. <a href="sync.html">How sync works</a></>],
       ["On your phone, over Bluetooth", <>On Android and Linux the editor also works over Bluetooth. Firmware updates need the cable.</>],
       ["An assistant, if you want one", <>Describe a sound and an AI service you choose, with your own key, edits the preset for you. Off until you set it up.</>],
     ],
-    phoneAlt: "Pocket AMP Tools on a phone: a preset with its name and rating, the signal chain and the knobs of the AMP block",
-    t3kTitle: "TONE3000, inside the app",
-    t3kIntro: (
-      <>
-        <a href="https://www.tone3000.com">TONE3000</a> is where guitarists share free NAM captures of amps and pedals,
-        and IRs of cabinets. Pocket AMP Tools shows it in the Library: sign in once by approving a code on
-        tone3000.com, then search for an amp, a pedal or a creator.
-      </>
-    ),
-    t3kPoints: [
-      <>Only what the pedal can play is listed: A2 captures for the AMP slots, IRs for the CAB slots.</>,
-      <><strong>Get</strong> puts it in your library, checked like any file, ready to send to a slot.</>,
-      <>Captures made with their cabinet (<em>amp-cab</em>) turn the pedal's CAB block off, so the sound does not go through two cabinets.</>,
-      <>Each tone shows its creator and license, and opens on tone3000.com with one click.</>,
-    ],
-    t3kLink: ["tone3000.html", "Read the TONE3000 guide"],
-    t3kAlt:
-      "TONE3000 inside Pocket AMP Tools on a phone: the search box, the Trending, Latest, Favorites, Downloaded and Mine lists, and tones with their creator, kind and license, each with a Get button (example tones)",
     updateTitle: "How to update the firmware",
     steps: [
       <>Charge the pedal, connect it with a USB <strong>data</strong> cable and turn it on.</>,
@@ -162,7 +165,7 @@ export const content = {
     ogTitle: "Edite e atualize o seu Pocket AMP, seja qual for a marca",
     ogDescription:
       "Editor de presets e atualizador de firmware gratuito e de código aberto para o M-VAVE e o Donner Pocket AMP, o Coolmusic PIXIE1 e o New Bee SK17. macOS, Linux, Windows e Android.",
-    ogAlt: "Pocket AMP Tools: a janela do editor de presets ao lado do ícone do app",
+    ogAlt: "Pocket AMP Tools: o título ao lado do editor de presets",
     skip: "Pular para o conteúdo",
     nav: [
       ["tone3000.html", "TONE3000"],
@@ -184,18 +187,35 @@ export const content = {
     source: "Código no GitHub",
     systemsLabel: "Sistemas",
     systems: ["Windows 10 e 11", "macOS 11+", "Linux x64 (AppImage)", "Android 8+ (APK)", "App em inglês"],
-    shotAlt:
-      "Janela do Pocket AMP Tools: o editor com os 80 presets, a cadeia de sinal e o modelo e os knobs do bloco aberto, tocados ao vivo no pedal",
-    chainCaption:
-      "Um preset é uma cadeia de seis blocos de efeito, mais um EQ. O Pocket AMP Tools edita cada bloco ao vivo e preenche dois deles com os seus próprios arquivos de som.",
-    chain: [
-      ["FX", "Gate, boost, compressor, drive"],
-      ["AMP", "Amplificadores, ou suas capturas NAM em 20 slots", true],
-      ["MOD", "Chorus, phaser, tremolo"],
-      ["DLY", "Delay"],
-      ["REV", "Reverb"],
-      ["CAB", "Caixas, ou seus IRs em 20 slots", true],
+    rotatePrefix: "Feito para o",
+    rotate: ["M-VAVE Pocket AMP", "Donner Pocket AMP", "Coolmusic PIXIE1", "New Bee SK17"],
+    demo: {
+      title: "Experimente o editor",
+      note: "Uma demonstração com os modelos reais do pedal. Nada é enviado.",
+      chainLabel: "Cadeia de sinal",
+      model: (n) => `Modelo, ${n} para escolher`,
+      live: "No app, cada knob toca no pedal enquanto você gira, e nada é gravado até você gravar o preset.",
+      files: {
+        AMP: "Ou uma das suas capturas NAM: o app envia para qualquer um dos 20 slots de AMP.",
+        CAB: "Ou um dos seus IRs: o app envia para qualquer um dos 20 slots de CAB.",
+      },
+    },
+    proofTitle: "O que dizem os donos",
+    quotes: [
+      {
+        text: "Muito poderoso e mesmo assim fácil de usar. Não só código aberto, mas formatos abertos. Já é melhor que as ferramentas oficiais da M-VAVE.",
+        who: "Alessandro",
+        role: "testador e colaborador",
+        href: REPO + "/discussions/53",
+      },
+      {
+        text: "Foi um achado incrível. Muito obrigado por trazer software livre para os nossos amplificadorzinhos.",
+        who: "Hiperreality",
+        role: "dono de um Pocket AMP",
+        href: REPO + "/discussions/90",
+      },
     ],
+    quoteSource: "Ler no GitHub (em inglês, tradução nossa)",
     namesTitle: "Um pedal, quatro nomes",
     names: [
       ["M-VAVE Pocket AMP", "O pedal em que o app foi desenvolvido."],
@@ -212,36 +232,22 @@ export const content = {
     ),
     affiliation:
       "O Pocket AMP Tools é uma ferramenta da comunidade, sem vínculo com M-VAVE, Donner, Coolmusic ou New Bee. Ele instala o arquivo de firmware oficial publicado pela M-VAVE e não distribui o firmware.",
-    featuresTitle: "O que ele faz",
-    features: [
-      ["Editor de presets, ouvido ao vivo", <>Volume, cadeia de sinal, modelo e knobs de cada bloco, e o EQ. Cada mudança toca no pedal na hora, e nada é gravado até você mandar gravar.</>, true],
-      ["Atualização de firmware com rede de segurança", <>O arquivo oficial da M-VAVE, conferido antes de ser enviado, com os seus presets guardados antes e restaurados depois. O app avisa quando o pedal já está na versão mais recente.</>, true],
-      ["Seus IRs e capturas de amplificador", <>Envie impulse responses para os 20 slots de CAB e capturas <code>.nam</code> A2 para os 20 slots de AMP. Um WAV em qualquer formato é convertido para o pedal. <a href="ir-nam.html">Guia de IRs e NAM</a></>],
-      ["TONE3000 dentro do app", <>Busque no TONE3000, veja o que está em alta, seus favoritos e downloads, e pegue uma captura ou um IR com um clique. <a href="tone3000.html">Guia do TONE3000</a></>],
-      ["Nomes, notas e filtros", <>Dê a cada preset um nome, uma descrição, etiquetas e estrelas, e filtre a lista. Há atalhos de teclado para o editor inteiro.</>],
-      ["Backups que dá para ler", <>Um backup é um arquivo JSON simples, com cada knob pelo nome, mais o nome, as etiquetas e a nota de cada preset. Um é feito antes de cada atualização de firmware.</>],
-      ["Celular e computador em sintonia", <>Pareie os aparelhos uma vez; com o app aberto nos dois, a biblioteca, os backups e as notas dos presets se acompanham na sua rede. Sem conta, sem servidor. <a href="sincronizar.html">Como funciona</a></>],
+    editorTitle: "Cada bloco, ouvido ao vivo",
+    editorBody: <>Volume, cadeia de sinal, modelo e knobs de cada bloco, e o EQ, no computador ou no celular. Cada mudança toca no pedal na hora, e nada é gravado até você mandar gravar. Dê a cada preset um nome, uma descrição, etiquetas e estrelas, e filtre a lista; há atalhos de teclado para o editor inteiro.</>,
+    shotAlt: "Janela do Pocket AMP Tools: o editor com os 80 presets, a cadeia de sinal e o modelo e os knobs do bloco aberto",
+    soundsTitle: "Suas capturas e IRs, ou os do TONE3000",
+    soundsBody: <>Envie capturas de amplificador <code>.nam</code> A2 e impulse responses para os slots do pedal. Um WAV em qualquer formato é convertido para o pedal, e o app lembra qual arquivo foi para onde. Ou entre no <a href="https://www.tone3000.com">TONE3000</a> pela Library e pegue capturas e IRs gratuitos com um clique: só aparece o que o pedal consegue tocar, e capturas amp-cab desligam o bloco CAB para o som não passar por duas caixas.</>,
+    slots: [[20, "slots de AMP para capturas NAM"], [20, "slots de CAB para IRs"], [80, "presets no pedal"]],
+    soundsLinks: [["ir-nam.html", "Guia de IRs e NAM"], ["tone3000.html", "Guia do TONE3000"]],
+    t3kAlt:
+      "TONE3000 dentro do Pocket AMP Tools no celular: a busca, as listas Trending, Latest, Favorites, Downloaded e Mine, e tons com criador, tipo e licença, cada um com o botão Get (tons de exemplo)",
+    moreTitle: "E o resto",
+    more: [
+      ["Backups que dá para ler", <>Um arquivo JSON simples, com cada knob pelo nome, mais o nome, as etiquetas e a nota de cada preset. Um é feito antes de cada atualização de firmware.</>],
+      ["Celular e computador em sintonia", <>Pareie uma vez; com o app aberto nos dois, a biblioteca, os backups e as notas dos presets se acompanham na sua rede. Sem conta, sem servidor. <a href="sincronizar.html">Como funciona</a></>],
       ["No celular, por Bluetooth", <>No Android e no Linux o editor também funciona por Bluetooth. Atualizar o firmware exige o cabo.</>],
       ["Um assistente, se você quiser", <>Descreva um som e um serviço de IA que você escolhe, com a sua própria chave, edita o preset para você. Fica desligado até você configurar.</>],
     ],
-    phoneAlt: "Pocket AMP Tools no celular: um preset com nome e nota, a cadeia de sinal e os knobs do bloco AMP",
-    t3kTitle: "TONE3000, dentro do app",
-    t3kIntro: (
-      <>
-        O <a href="https://www.tone3000.com">TONE3000</a> é onde guitarristas compartilham capturas NAM gratuitas de
-        amplificadores e pedais, e IRs de caixas. O Pocket AMP Tools mostra o TONE3000 na Library: entre uma vez
-        aprovando um código em tone3000.com e busque um amplificador, um pedal ou um criador.
-      </>
-    ),
-    t3kPoints: [
-      <>Só aparece o que o pedal consegue tocar: capturas A2 para os slots de AMP, IRs para os slots de CAB.</>,
-      <><strong>Get</strong> coloca na sua biblioteca, conferido como qualquer arquivo, pronto para mandar a um slot.</>,
-      <>Capturas feitas junto com a caixa (<em>amp-cab</em>) desligam o bloco CAB do pedal, para o som não passar por duas caixas.</>,
-      <>Cada tom mostra o criador e a licença, e abre em tone3000.com com um clique.</>,
-    ],
-    t3kLink: ["tone3000.html", "Ler o guia do TONE3000"],
-    t3kAlt:
-      "TONE3000 dentro do Pocket AMP Tools no celular: a busca, as listas Trending, Latest, Favorites, Downloaded e Mine, e tons com criador, tipo e licença, cada um com o botão Get (tons de exemplo)",
     updateTitle: "Como atualizar o firmware",
     steps: [
       <>Carregue o pedal, conecte com um cabo USB de <strong>dados</strong> e ligue.</>,
