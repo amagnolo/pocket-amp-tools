@@ -1,0 +1,24 @@
+# Pocket AMP Tools
+
+> Free, open source (GPL-3.0) desktop and Android app for the Pocket AMP guitar headphone-amp pedal, sold as the M-VAVE Pocket AMP, Donner Pocket AMP, Coolmusic PIXIE1 and New Bee SK17. It edits the pedal's 80 presets live, loads NAM amp captures into the 20 AMP slots and IRs into the 20 CAB slots (with TONE3000 built in), syncs phone and computer without an account, and installs M-VAVE's official firmware (V1.05) on Windows, macOS, Linux and Android, backing up presets first. Community tool, not affiliated with any brand of the pedal.
+
+Current version: 0.9.0. Download: https://github.com/vitoramaral10/pocket-amp-tools/releases/latest
+
+## Guides
+
+- [Firmware update guide](https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html): update on Mac, Linux, Windows or Android, keep presets, recover a stopped update.
+- [IRs and NAM captures](https://vitoramaral10.github.io/pocket-amp-tools/ir-nam.html): which files the pedal takes (A2 .nam; WAV converted to 44.1 kHz mono 24-bit, 2048 samples) and how slots work.
+- [TONE3000 in the app](https://vitoramaral10.github.io/pocket-amp-tools/tone3000.html): sign in with a code, search, and get captures and IRs into the library.
+- [Sync devices](https://vitoramaral10.github.io/pocket-amp-tools/sync.html): pair with a six-digit code; library, backups and preset notes sync on the local network, encrypted, no server.
+
+## Questions
+
+- [FAQ](https://vitoramaral10.github.io/pocket-amp-tools/#faq): brands that work, other names, Mac and Linux, presets during updates, Bluetooth, drivers, a stopped update, official status.
+
+## Portuguese
+
+- [Site em português](https://vitoramaral10.github.io/pocket-amp-tools/pt-br/)
+
+## Source
+
+- [GitHub repository](https://github.com/vitoramaral10/pocket-amp-tools): code, releases, issues to report a pedal.

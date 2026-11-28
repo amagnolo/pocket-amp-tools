@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#eef0f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)">
 <title>Carregar IRs e capturas NAM no Pocket AMP · Pocket AMP Tools</title>
 <meta name="description" content="Como enviar impulse responses em qualquer formato de WAV e capturas NAM do TONE3000 para os 20 slots de CAB e os 20 de AMP do M-VAVE ou Donner Pocket AMP, do Coolmusic PIXIE1 ou do New Bee SK17, no macOS, Linux, Windows ou Android.">
 <link rel="canonical" href="https://vitoramaral10.github.io/pocket-amp-tools/pt-br/ir-nam.html">
@@ -10,36 +13,133 @@
 <link rel="alternate" hreflang="pt-BR" href="https://vitoramaral10.github.io/pocket-amp-tools/pt-br/ir-nam.html">
 <link rel="alternate" hreflang="x-default" href="https://vitoramaral10.github.io/pocket-amp-tools/ir-nam.html">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Pocket AMP Tools">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Carregar IRs e capturas NAM no Pocket AMP">
 <meta property="og:description" content="Envie impulse responses em WAV e capturas NAM do TONE3000 para os slots de CAB e AMP do pedal com um app gratuito e de código aberto.">
 <meta property="og:url" content="https://vitoramaral10.github.io/pocket-amp-tools/pt-br/ir-nam.html">
 <meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Pocket AMP Tools: a janela do editor de presets ao lado do ícone do app">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/ir-nam.html#article",
+      "headline": "Carregar IRs e capturas NAM no Pocket AMP",
+      "description": "Como enviar impulse responses em qualquer formato de WAV e capturas NAM do TONE3000 para os 20 slots de CAB e os 20 de AMP do M-VAVE ou Donner Pocket AMP, do Coolmusic PIXIE1 ou do New Bee SK17, no macOS, Linux, Windows ou Android.",
+      "url": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/ir-nam.html",
+      "inLanguage": "pt-BR",
+      "dateModified": "2026-11-23",
+      "image": "https://vitoramaral10.github.io/pocket-amp-tools/social-preview.png",
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Amaral",
+        "url": "https://github.com/vitoramaral10"
+      },
+      "about": {
+        "@id": "https://vitoramaral10.github.io/pocket-amp-tools/#app"
+      },
+      "isPartOf": {
+        "@id": "https://vitoramaral10.github.io/pocket-amp-tools/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/ir-nam.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/ir-nam.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pocket AMP Tools",
+          "item": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Carregar IRs e capturas NAM no Pocket AMP",
+          "item": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/ir-nam.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/ir-nam.html#faq",
+      "inLanguage": "pt-BR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Onde consigo capturas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O TONE3000 hospeda capturas NAM gratuitas de amplificadores e pedais, e o app mostra o TONE3000 dentro da Library, listando só as capturas A2 que o pedal consegue tocar. Veja o guia do TONE3000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O meu IR é de 48 kHz, ou estéreo. Funciona?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. O app converte para o formato do pedal quando você adiciona, e avisa se o arquivo não puder ser lido."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso usar um arquivo NAM comum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Só arquivos A2. O pedal roda uma rede pequena e fixa, e um arquivo A2 já traz essa rede. Qualquer outro .nam teria de ser treinado de novo nesse formato, o que o app não faz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso do firmware mais novo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O envio foi medido na V1.05. Se o seu pedal roda uma versão mais antiga, atualize primeiro com o mesmo app."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<nav class="wrap nav" aria-label="Site">
-  <a class="brand" href="./">Pocket AMP Tools</a>
-  <a href="tone3000.html">TONE3000</a>
-  <a href="ir-nam.html" aria-current="page">IRs e capturas NAM</a>
-  <a href="sincronizar.html">Sincronizar aparelhos</a>
-  <a href="atualizar-firmware.html">Atualizar o firmware</a>
-  <a href="../ir-nam.html" lang="en" hreflang="en">English</a>
-  <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Baixar</a>
-</nav>
-<main>
-  <header class="wrap">
-    <p class="eyebrow">Guia · IRs e capturas de amplificador</p>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="bar">
+  <nav class="wrap nav" aria-label="Site">
+    <a class="brand" href="./"><img src="../icon.png" alt="" width="28" height="28">Pocket AMP Tools</a>
+    <a href="tone3000.html">TONE3000</a>
+    <a href="ir-nam.html" aria-current="page">IRs e NAM</a>
+    <a href="sincronizar.html">Sincronizar</a>
+    <a href="atualizar-firmware.html">Guia do firmware</a>
+    <a href="../ir-nam.html" lang="en" hreflang="en">English</a>
+    <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Baixar</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="wrap guide-head">
+    <nav class="crumbs" aria-label="Trilha"><a href="./">Pocket AMP Tools</a> / Carregar IRs e capturas NAM no Pocket AMP</nav>
     <h1>Carregar IRs e capturas NAM no Pocket AMP</h1>
     <p class="lead prose">O pedal tem 20 slots de CAB para impulse responses e 20 slots de AMP para capturas neurais de amplificador. O Pocket AMP Tools, um app gratuito e de código aberto, preenche esses slots com os seus arquivos no macOS, Linux, Windows ou Android.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Baixar o app</a>
     </div>
     <p class="note">Funciona igual no M-VAVE Pocket AMP, no Donner Pocket AMP, no Coolmusic PIXIE1 e no New Bee SK17. O app está em inglês; os nomes dos botões aparecem aqui como estão na tela. Ferramenta da comunidade, sem vínculo com nenhuma marca do pedal nem com o TONE3000.</p>
-  </header>
+    <p class="updated">Atualizado em <time datetime="2026-11-23">23 de novembro de 2026</time></p>
+  </div>
 
   <article class="wrap">
     <div class="prose">
@@ -84,8 +184,10 @@
     </div>
   </article>
 </main>
-<footer class="wrap">
-  <p class="prose">O Pocket AMP Tools é código aberto (GPL-3.0). Achou um problema ou testou no seu pedal? <a href="https://github.com/vitoramaral10/pocket-amp-tools/issues/new/choose">Conte no GitHub</a>. M-VAVE, Pocket AMP, Donner, Coolmusic PIXIE1, New Bee SK17 e TONE3000 são marcas dos respectivos donos.</p>
+<footer>
+  <div class="wrap">
+    <p class="prose">O Pocket AMP Tools é código aberto (GPL-3.0). Achou um problema ou testou no seu pedal? <a href="https://github.com/vitoramaral10/pocket-amp-tools/issues/new/choose">Conte no GitHub</a>. M-VAVE, Pocket AMP, Donner, Coolmusic PIXIE1, New Bee SK17 e TONE3000 são marcas dos respectivos donos.</p>
+  </div>
 </footer>
 </body>
 </html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#eef0f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)">
+<title>Update the Pocket AMP firmware on Mac, Linux, Windows or Android · Pocket AMP Tools</title>
+<meta name="description" content="Step by step: update an M-VAVE or Donner Pocket AMP, Coolmusic PIXIE1 or New Bee SK17 to firmware V1.05 on macOS, Linux, Windows or Android, keep your presets, and recover an update that stopped halfway.">
+<link rel="canonical" href="https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html">
+<link rel="alternate" hreflang="en" href="https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html">
+<link rel="alternate" hreflang="pt-BR" href="https://vitoramaral10.github.io/pocket-amp-tools/pt-br/atualizar-firmware.html">
+<link rel="alternate" hreflang="x-default" href="https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pocket AMP Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Update the Pocket AMP firmware on Mac, Linux, Windows or Android">
+<meta property="og:description" content="M-VAVE's updater runs only on Windows. This free app updates the pedal from any system and keeps your presets.">
+<meta property="og:url" content="https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html">
+<meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Pocket AMP Tools: the preset editor window next to the app icon">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html#article",
+      "headline": "Update the Pocket AMP firmware on Mac, Linux, Windows or Android",
+      "description": "Step by step: update an M-VAVE or Donner Pocket AMP, Coolmusic PIXIE1 or New Bee SK17 to firmware V1.05 on macOS, Linux, Windows or Android, keep your presets, and recover an update that stopped halfway.",
+      "url": "https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html",
+      "inLanguage": "en",
+      "dateModified": "2026-11-23",
+      "image": "https://vitoramaral10.github.io/pocket-amp-tools/social-preview.png",
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Amaral",
+        "url": "https://github.com/vitoramaral10"
+      },
+      "about": {
+        "@id": "https://vitoramaral10.github.io/pocket-amp-tools/#app"
+      },
+      "isPartOf": {
+        "@id": "https://vitoramaral10.github.io/pocket-amp-tools/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pocket AMP Tools",
+          "item": "https://vitoramaral10.github.io/pocket-amp-tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Update the Pocket AMP firmware on Mac, Linux, Windows or Android",
+          "item": "https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "The app finds no pedal",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Try another cable (many are charge-only) and another USB port, and make sure no other app has the MIDI port open. On Windows only one app can open a MIDI device at a time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "It says the pedal already runs this version",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Pocket AMP does not reinstall the firmware it already has. The app checks the version first and tells you instead of starting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The update stopped halfway",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do not unplug the pedal in a hurry. Reconnect it, open the app again and click Detect pedal. A pedal waiting in update mode is shown as update mode, and Resume update writes the firmware again from there. On Windows, two owners saw the first attempt stop in update mode and the second one finish."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the firmware come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From M-VAVE. The app downloads the official file and checks the package, the pedal's identity and every packet before anything is written. It does not ship or modify the firmware."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <nav class="wrap nav" aria-label="Site">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="28" height="28">Pocket AMP Tools</a>
+    <a href="tone3000.html">TONE3000</a>
+    <a href="ir-nam.html">IRs and NAM</a>
+    <a href="sync.html">Sync</a>
+    <a href="firmware-update.html" aria-current="page">Firmware guide</a>
+    <a href="pt-br/atualizar-firmware.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+    <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Download</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="wrap guide-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Pocket AMP Tools</a> / Update the Pocket AMP firmware on Mac, Linux, Windows or Android</nav>
+    <h1>Update the Pocket AMP firmware on Mac, Linux, Windows or Android</h1>
+    <p class="lead prose">M-VAVE's own updater runs only on Windows. Pocket AMP Tools is a free, open source app that installs the official firmware from any of these systems over a plain USB cable, without drivers, and keeps your presets.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Download the app</a>
+    </div>
+    <p class="note">Community tool, not affiliated with M-VAVE or any other brand of the pedal. An update that is interrupted can leave the pedal unusable: use it at your own risk.</p>
+    <p class="updated">Updated <time datetime="2026-11-23">November 23, 2026</time></p>
+  </div>
+
+  <article class="wrap">
+    <div class="prose">
+      <h2>Before you start</h2>
+      <ul>
+        <li><strong>A USB data cable.</strong> Many USB cables only charge. If the app finds no pedal, the cable is the first thing to change. On a phone you need a USB OTG cable.</li>
+        <li><strong>A charged pedal.</strong> The update takes about two minutes and the pedal must stay on.</li>
+        <li><strong>Nothing else using MIDI.</strong> Close the M-VAVE app, your DAW and browser tabs that use Web MIDI.</li>
+        <li><strong>No driver.</strong> The pedal is a standard USB-MIDI device.</li>
+      </ul>
+
+      <h2>Install the app</h2>
+      <table>
+        <thead><tr><th scope="col">System</th><th scope="col">How to run</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">macOS 11+</th><td>Unzip, then right-click <em>Pocket AMP Tools</em> and choose <em>Open</em> (the app is not signed). If macOS says it is damaged, run <code>xattr -dr com.apple.quarantine "Pocket AMP Tools.app"</code> once.</td></tr>
+          <tr><th scope="row">Linux x64</th><td><code>chmod +x</code> the AppImage and run it. Needs GTK 3 and ALSA. Your user needs access to <code>/dev/snd/midi*</code> (usually the <code>audio</code> group or a desktop session).</td></tr>
+          <tr><th scope="row">Windows 10/11</th><td>Unzip and run <code>pocket-amp-tools.exe</code>. If SmartScreen warns, choose <em>More info → Run anyway</em>.</td></tr>
+          <tr><th scope="row">Android 8+</th><td>Install the APK. Updating from a phone was not reported yet; a computer is the tested path.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Update, step by step</h2>
+      <ol>
+        <li>Connect the pedal with the data cable and turn it on.</li>
+        <li>Open Pocket AMP Tools. It detects the pedal and shows the installed version.</li>
+        <li>Open the <strong>Firmware</strong> section. With the pedal on USB, the app fetches the current official file from M-VAVE's server on its own and compares it with your pedal: if the pedal already runs it, it says <strong>Your pedal is up to date</strong> and there is nothing else to do. Otherwise, or to fetch it again, click <strong>Download from M-VAVE</strong>. If you already have a <code>.fwsc</code> file, use <strong>Open .fwsc file…</strong> instead.</li>
+        <li>Click <strong>Update firmware</strong> and confirm. The app first backs up all 80 presets and their EQ.</li>
+        <li>Wait about two minutes. The pedal restarts twice: once into update mode, once into the new firmware.</li>
+        <li>Click <strong>Restore my presets from before the update</strong>. Only the presets and EQ that changed are written back, and the result is read back to check it.</li>
+      </ol>
+      <p>To check the installed version on the pedal itself, hold <strong>Home</strong> and press <strong>&gt;</strong>.</p>
+
+      <h2>Will I lose my presets?</h2>
+      <p>A firmware update can overwrite some presets and their EQ. That is why the app takes a backup before it starts and offers to restore it afterwards. The backup is a plain JSON file in <code>Documents/Pocket AMP Tools</code>, listed in the <strong>Backups</strong> section, and you can save one yourself at any time.</p>
+
+      <h2>Donner Pocket AMP, Coolmusic PIXIE1, New Bee SK17</h2>
+      <p>These are the same pedal under another name, and owners of each one have updated theirs to V1.05 with this app. Two things to know before you do:</p>
+      <ul>
+        <li>Afterwards the pedal reports itself as a Pocket AMP, and there may be no firmware of the original brand to go back to. The app asks for a separate confirmation for this.</li>
+        <li>Older firmware of another brand (PIXIE1 V0.07) has no EQ and stops at preset P79. The app keeps a raw copy of the presets and, after the update, can restore P01 to P79 from it. After updating from V0.07, M-VAVE says to switch to Speaker mode and load the Speaker mode preset in its app to get sound.</li>
+      </ul>
+      <p>A pedal sold under a name the app does not know is never updated, because a different pedal that speaks the same protocol would be bricked by this firmware. <a href="https://github.com/vitoramaral10/pocket-amp-tools/issues/new/choose">Report yours on GitHub</a> to get it listed.</p>
+
+      <h2>If something goes wrong</h2>
+      <details><summary>The app finds no pedal</summary>
+        <p>Try another cable (many are charge-only) and another USB port, and make sure no other app has the MIDI port open. On Windows only one app can open a MIDI device at a time.</p></details>
+      <details><summary>It says the pedal already runs this version</summary>
+        <p>The Pocket AMP does not reinstall the firmware it already has. The app checks the version first and tells you instead of starting.</p></details>
+      <details><summary>The update stopped halfway</summary>
+        <p>Do not unplug the pedal in a hurry. Reconnect it, open the app again and click <strong>Detect pedal</strong>. A pedal waiting in update mode is shown as <em>update mode</em>, and <strong>Resume update</strong> writes the firmware again from there. On Windows, two owners saw the first attempt stop in update mode and the second one finish.</p></details>
+      <details><summary>Where does the firmware come from?</summary>
+        <p>From M-VAVE. The app downloads the official file and checks the package, the pedal's identity and every packet before anything is written. It does not ship or modify the firmware.</p></details>
+
+      <h2>After the update</h2>
+      <p>The same app <a href="./">edits your presets live</a>, gets amp captures and IRs <a href="tone3000.html">from TONE3000</a>, <a href="ir-nam.html">loads your own files</a> into the pedal and <a href="sync.html">keeps your devices in sync</a>. It also tells you when a new version of the app is out.</p>
+    </div>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="prose">Pocket AMP Tools is open source (GPL-3.0). Did it work on your pedal, or not? <a href="https://github.com/vitoramaral10/pocket-amp-tools/issues/new/choose">Tell us on GitHub</a>. M-VAVE, Pocket AMP, Donner, Coolmusic PIXIE1 and New Bee SK17 are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

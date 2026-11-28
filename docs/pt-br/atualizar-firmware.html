@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#eef0f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)">
 <title>Atualizar o firmware do Pocket AMP no Mac, Linux, Windows ou Android · Pocket AMP Tools</title>
 <meta name="description" content="Passo a passo para atualizar o M-VAVE ou Donner Pocket AMP, o Coolmusic PIXIE1 ou o New Bee SK17 para o firmware V1.05 no macOS, Linux, Windows ou Android, sem perder os presets, e o que fazer se a atualização parar no meio.">
 <link rel="canonical" href="https://vitoramaral10.github.io/pocket-amp-tools/pt-br/atualizar-firmware.html">
@@ -10,36 +13,133 @@
 <link rel="alternate" hreflang="pt-BR" href="https://vitoramaral10.github.io/pocket-amp-tools/pt-br/atualizar-firmware.html">
 <link rel="alternate" hreflang="x-default" href="https://vitoramaral10.github.io/pocket-amp-tools/firmware-update.html">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Pocket AMP Tools">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Atualizar o firmware do Pocket AMP no Mac, Linux, Windows ou Android">
 <meta property="og:description" content="O atualizador da M-VAVE só roda no Windows. Este app gratuito atualiza o pedal em qualquer sistema e guarda os seus presets.">
 <meta property="og:url" content="https://vitoramaral10.github.io/pocket-amp-tools/pt-br/atualizar-firmware.html">
 <meta property="og:image" content="https://vitoramaral10.github.io/pocket-amp-tools/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Pocket AMP Tools: a janela do editor de presets ao lado do ícone do app">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/atualizar-firmware.html#article",
+      "headline": "Atualizar o firmware do Pocket AMP no Mac, Linux, Windows ou Android",
+      "description": "Passo a passo para atualizar o M-VAVE ou Donner Pocket AMP, o Coolmusic PIXIE1 ou o New Bee SK17 para o firmware V1.05 no macOS, Linux, Windows ou Android, sem perder os presets, e o que fazer se a atualização parar no meio.",
+      "url": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/atualizar-firmware.html",
+      "inLanguage": "pt-BR",
+      "dateModified": "2026-11-23",
+      "image": "https://vitoramaral10.github.io/pocket-amp-tools/social-preview.png",
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Amaral",
+        "url": "https://github.com/vitoramaral10"
+      },
+      "about": {
+        "@id": "https://vitoramaral10.github.io/pocket-amp-tools/#app"
+      },
+      "isPartOf": {
+        "@id": "https://vitoramaral10.github.io/pocket-amp-tools/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/atualizar-firmware.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/atualizar-firmware.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pocket AMP Tools",
+          "item": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Atualizar o firmware do Pocket AMP no Mac, Linux, Windows ou Android",
+          "item": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/atualizar-firmware.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vitoramaral10.github.io/pocket-amp-tools/pt-br/atualizar-firmware.html#faq",
+      "inLanguage": "pt-BR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O app não acha o pedal",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tente outro cabo (muitos só carregam) e outra porta USB, e confira se nenhum outro programa está com a porta MIDI aberta. No Windows só um programa por vez consegue abrir um dispositivo MIDI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ele diz que o pedal já tem essa versão",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O Pocket AMP não reinstala o firmware que já tem. O app confere a versão antes e avisa, em vez de começar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A atualização parou no meio",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não desconecte o pedal com pressa. Reconecte, abra o app de novo e clique em Detect pedal. Um pedal parado no modo de atualização aparece como update mode, e Resume update grava o firmware outra vez a partir dali. No Windows, dois donos viram a primeira tentativa parar no modo de atualização e a segunda terminar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "De onde vem o firmware?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Da M-VAVE. O app baixa o arquivo oficial e confere o pacote, a identidade do pedal e cada pacote enviado antes de gravar qualquer coisa. Ele não distribui nem modifica o firmware."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<nav class="wrap nav" aria-label="Site">
-  <a class="brand" href="./">Pocket AMP Tools</a>
-  <a href="tone3000.html">TONE3000</a>
-  <a href="ir-nam.html">IRs e capturas NAM</a>
-  <a href="sincronizar.html">Sincronizar aparelhos</a>
-  <a href="atualizar-firmware.html" aria-current="page">Atualizar o firmware</a>
-  <a href="../firmware-update.html" lang="en" hreflang="en">English</a>
-  <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Baixar</a>
-</nav>
-<main>
-  <header class="wrap">
-    <p class="eyebrow">Guia · firmware V1.05</p>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="bar">
+  <nav class="wrap nav" aria-label="Site">
+    <a class="brand" href="./"><img src="../icon.png" alt="" width="28" height="28">Pocket AMP Tools</a>
+    <a href="tone3000.html">TONE3000</a>
+    <a href="ir-nam.html">IRs e NAM</a>
+    <a href="sincronizar.html">Sincronizar</a>
+    <a href="atualizar-firmware.html" aria-current="page">Guia do firmware</a>
+    <a href="../firmware-update.html" lang="en" hreflang="en">English</a>
+    <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Baixar</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="wrap guide-head">
+    <nav class="crumbs" aria-label="Trilha"><a href="./">Pocket AMP Tools</a> / Atualizar o firmware do Pocket AMP no Mac, Linux, Windows ou Android</nav>
     <h1>Atualizar o firmware do Pocket AMP no Mac, Linux, Windows ou Android</h1>
     <p class="lead prose">O atualizador da M-VAVE só roda no Windows. O Pocket AMP Tools é um app gratuito e de código aberto que instala o firmware oficial em qualquer um desses sistemas, por um cabo USB comum, sem drivers, e guarda os seus presets.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://github.com/vitoramaral10/pocket-amp-tools/releases/latest">Baixar o app</a>
     </div>
     <p class="note">O app está em inglês; os nomes dos botões aparecem aqui como estão na tela. Ferramenta da comunidade, sem vínculo com a M-VAVE nem com outra marca do pedal. Uma atualização interrompida pode deixar o pedal sem funcionar: use por sua conta e risco.</p>
-  </header>
+    <p class="updated">Atualizado em <time datetime="2026-11-23">23 de novembro de 2026</time></p>
+  </div>
 
   <article class="wrap">
     <div class="prose">
@@ -99,8 +199,10 @@
     </div>
   </article>
 </main>
-<footer class="wrap">
-  <p class="prose">O Pocket AMP Tools é código aberto (GPL-3.0). Funcionou no seu pedal, ou não? <a href="https://github.com/vitoramaral10/pocket-amp-tools/issues/new/choose">Conte no GitHub</a>. M-VAVE, Pocket AMP, Donner, Coolmusic PIXIE1 e New Bee SK17 são marcas dos respectivos donos.</p>
+<footer>
+  <div class="wrap">
+    <p class="prose">O Pocket AMP Tools é código aberto (GPL-3.0). Funcionou no seu pedal, ou não? <a href="https://github.com/vitoramaral10/pocket-amp-tools/issues/new/choose">Conte no GitHub</a>. M-VAVE, Pocket AMP, Donner, Coolmusic PIXIE1 e New Bee SK17 são marcas dos respectivos donos.</p>
+  </div>
 </footer>
 </body>
 </html>
