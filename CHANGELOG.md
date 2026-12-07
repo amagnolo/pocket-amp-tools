@@ -2,6 +2,13 @@
 
 What changed in each release, for people who use the app. The commit-level list of every release is on the [releases page](https://github.com/vitoramaral10/pocket-amp-tools/releases).
 
+## [0.9.1](https://github.com/vitoramaral10/pocket-amp-tools/compare/v0.9.0...v0.9.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **update:** accept update mode reporting its own version ([#105](https://github.com/vitoramaral10/pocket-amp-tools/issues/105)) ([68da44b](https://github.com/vitoramaral10/pocket-amp-tools/commit/68da44b8dd18454977954461dd1a342c69d39684))
+
 ## [0.9.0](https://github.com/vitoramaral10/pocket-amp-tools/compare/v0.8.2...v0.9.0) (2026-11-27)
 
 
