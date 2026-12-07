@@ -17,6 +17,8 @@ import 'preset_meta_widgets.dart';
 import 'settings_page.dart';
 import 'visuals.dart';
 
+part 'live_page.dart';
+
 /// The bank being edited and the bank last seen on the pedal, kept while the
 /// user moves between sections.
 class PresetWorkspace extends ChangeNotifier {
@@ -54,6 +56,15 @@ class PresetWorkspace extends ChangeNotifier {
 
   void open(int block) {
     openBlock = block;
+    notifyListeners();
+  }
+
+  /// The Live section's button size, an index into [LivePage.sizes]; kept
+  /// while the user moves between sections.
+  int liveSize = 2;
+
+  void setLiveSize(int size) {
+    liveSize = size;
     notifyListeners();
   }
 

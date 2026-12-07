@@ -1529,6 +1529,7 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
         (Icons.library_music_outlined, Icons.library_music, 'Library'),
         (Icons.system_update_alt_outlined, Icons.system_update_alt, 'Firmware'),
         (Icons.inventory_2_outlined, Icons.inventory_2, 'Backups'),
+        (Icons.music_note_outlined, Icons.music_note, 'Live'),
       ];
 
   /// Firmware updates go only over USB, and on a phone the pedal is mostly
@@ -1536,9 +1537,10 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
   bool get _showFirmware =>
       !Platform.isAndroid || (_pedal != null && !_pedal!.port.bluetooth);
 
-  /// The sections on screen, as indexes into [_sections].
+  /// The sections on screen, in order, as indexes into [_sections]. Live
+  /// follows Presets; it is listed last so the others keep their index.
   List<int> get _shown => <int>[
-    for (int i = 0; i < _sections.length; i++)
+    for (final int i in const <int>[0, 4, 1, 2, 3])
       if (i != 2 || _showFirmware) i,
   ];
 
@@ -1600,6 +1602,13 @@ class _HomePageState extends State<HomePage> implements AssistantHost {
         onLoadSlot: _loadSlot,
       ),
       2 => _firmwarePage(theme),
+      4 => LivePage(
+        workspace: _workspace,
+        canUsePedal: _pedal != null && !_pedal!.inLoader,
+        busy: _busy,
+        onRead: _readPresets,
+        onEdit: () => _go(0),
+      ),
       _ => BackupsPage(
         list: PresetService.kept,
         canRestore: _pedal != null && !_pedal!.inLoader && !_busy,
