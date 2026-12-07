@@ -73,6 +73,7 @@ class FakePedal implements MidiBackend {
     required this.image,
     this.identity = 'Pocket AMP_103',
     this.newIdentity = 'Pocket AMP_105',
+    this.loaderIdentity,
     this.chunk = 512,
     this.stallInFlash = false,
     this.stallInLoader = false,
@@ -80,6 +81,9 @@ class FakePedal implements MidiBackend {
     this.bank,
     this.portName,
   });
+
+  /// What update mode answers. Null: `ota-` + [identity].
+  final String? loaderIdentity;
 
   /// The port's name in every mode, like the "USB-MIDI" a Donner unit shows
   /// on Windows. Null: "Pocket AMP", or "USB Composite Device" in the loader.
@@ -214,7 +218,7 @@ class FakePedal implements MidiBackend {
     }
     if (loaderPhase) {
       loaderReceived = got;
-      _reboot('ota-$identity');
+      _reboot(loaderIdentity ?? 'ota-$identity');
     } else {
       flashReceived = got;
       _reboot(newIdentity);

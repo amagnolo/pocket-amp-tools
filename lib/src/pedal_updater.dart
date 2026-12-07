@@ -437,8 +437,12 @@ class PedalUpdater {
         onProgress(const UpdateProgress(UpdatePhase.waitingLoader, null));
         _log('Waiting for the pedal to come back in update mode...');
         (link, _) = await _waitFor(
-          // Only this pedal's own update mode.
-          (String id) => id == 'ota-${pedal.identity}',
+          // This pedal's own update mode, under its own name: the loader
+          // reports its own version, not the firmware's (`ota-Pocket AMP_004`
+          // after `Pocket AMP_005`).
+          (String id) =>
+              id.startsWith('ota-') &&
+              reportedFamilyOf(id) == reportedFamilyOf(pedal.identity),
           timings.waitLoader,
           others,
           otherPedals,

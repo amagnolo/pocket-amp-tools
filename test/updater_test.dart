@@ -411,6 +411,22 @@ void main() {
       expect(pedal.flashReceived, pkg.image);
     });
 
+    test(
+      'a loader reporting an older version than the firmware is taken',
+      () async {
+        // Seen on a real unit: 0.05 came back in update mode as 0.04.
+        final FakePedal pedal = FakePedal(
+          image: pkg.image,
+          identity: 'Pocket AMP_005',
+          loaderIdentity: 'ota-Pocket AMP_004',
+        );
+        final PedalUpdater up = updater(pedal, <String>[]);
+        final DetectedPedal found = (await up.detect())!;
+        expect(await up.update(pkg, found, (_) {}), 'Pocket AMP_105');
+        expect(pedal.flashReceived, pkg.image);
+      },
+    );
+
     test("Donner's own package is refused, even for a Donner pedal", () {
       // Its real format: a 36-slot product name, which this parser does not
       // read, so it never gets as far as the product check.
