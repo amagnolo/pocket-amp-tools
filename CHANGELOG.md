@@ -2,6 +2,13 @@
 
 What changed in each release, for people who use the app. The commit-level list of every release is on the [releases page](https://github.com/vitoramaral10/pocket-amp-tools/releases).
 
+## [0.10.0](https://github.com/vitoramaral10/pocket-amp-tools/compare/v0.9.1...v0.10.0) (2026-12-07)
+
+
+### Features
+
+* **live:** add a Live section for switching presets while playing ([#108](https://github.com/vitoramaral10/pocket-amp-tools/issues/108)) ([0b917ee](https://github.com/vitoramaral10/pocket-amp-tools/commit/0b917ee0e0cae6e8942e79154a2666cac89551ce))
+
 ## [0.9.1](https://github.com/vitoramaral10/pocket-amp-tools/compare/v0.9.0...v0.9.1) (2026-12-07)
 
 
