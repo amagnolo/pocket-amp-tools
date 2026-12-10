@@ -264,6 +264,8 @@ Release builds ask once whether they may send error reports to Sentry. They are 
 
 Requires Flutter 3.47 or newer.
 
+On Linux, besides [Flutter's own Linux requirements](https://docs.flutter.dev/platform-integration/linux/setup), the build needs the libcurl development files for the Sentry client (`libcurl4-openssl-dev` on Debian and Ubuntu, `libcurl-devel` on Fedora, `curl` on Arch). Without them CMake stops with `Could NOT find CURL`.
+
 ```bash
 flutter pub get
 flutter test
