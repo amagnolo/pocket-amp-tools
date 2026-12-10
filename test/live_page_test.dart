@@ -162,6 +162,36 @@ void main() {
     }
   });
 
+  testWidgets('the preset on the pedal stays while the buttons scroll', (
+    WidgetTester tester,
+  ) async {
+    final PresetWorkspace w = await _open(tester);
+    w.select(3);
+    await tester.pump();
+    final Finder description = find.text(
+      'Warm drive for the solos in the second set',
+    );
+    final Offset before = tester.getTopLeft(description);
+
+    await tester.drag(find.byType(GridView), const Offset(0, -600));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Slow blues'), findsNothing, reason: 'scrolled away');
+    expect(tester.getTopLeft(description), before);
+  });
+
+  testWidgets('a long description leaves room for the buttons', (
+    WidgetTester tester,
+  ) async {
+    final PresetWorkspace w = await _open(tester, size: const Size(740, 360));
+    w.details.metas[0].description = 'A very long description. ' * 40;
+    w.select(0);
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byType(GridView)).height, greaterThan(80));
+  });
+
   testWidgets('asks for the presets before there are any', (
     WidgetTester tester,
   ) async {

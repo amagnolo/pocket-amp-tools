@@ -91,49 +91,62 @@ class LivePage extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 Expanded(
-                  child: CustomScrollView(
-                    slivers: <Widget>[
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                        sliver: SliverToBoxAdapter(
-                          child: _OnPedal(
-                            workspace: workspace,
-                            draft: draft,
-                            enabled: !busy && !draft.oldLayout,
-                            onEdit: onEdit,
+                  child: LayoutBuilder(
+                    builder: (BuildContext context, BoxConstraints box) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        // Stays put while the buttons scroll. On a short
+                        // window or with a long description it scrolls
+                        // by itself, leaving room for the buttons.
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: box.maxHeight * 0.6,
                           ),
-                        ),
-                      ),
-                      if (shown.isEmpty)
-                        SliverPadding(
-                          padding: const EdgeInsets.all(16),
-                          sliver: SliverToBoxAdapter(
-                            child: Text(
-                              'No preset matches the filter.',
-                              style: quiet,
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.all(16),
+                            child: _OnPedal(
+                              workspace: workspace,
+                              draft: draft,
+                              enabled: !busy && !draft.oldLayout,
+                              onEdit: onEdit,
                             ),
                           ),
-                        )
-                      else
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                          sliver: SliverGrid.builder(
-                            gridDelegate:
-                                SliverGridDelegateWithMaxCrossAxisExtent(
-                                  maxCrossAxisExtent: sizes[workspace.liveSize],
-                                  mainAxisSpacing: 12,
-                                  crossAxisSpacing: 12,
-                                ),
-                            itemCount: shown.length,
-                            itemBuilder: (BuildContext context, int i) =>
-                                _PresetButton(
-                                  workspace: workspace,
-                                  draft: draft,
-                                  id: shown[i],
-                                ),
-                          ),
                         ),
-                    ],
+                        const Divider(height: 1),
+                        Expanded(
+                          child: shown.isEmpty
+                              ? Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Text(
+                                    'No preset matches the filter.',
+                                    style: quiet,
+                                  ),
+                                )
+                              : GridView.builder(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    16,
+                                    16,
+                                    16,
+                                    24,
+                                  ),
+                                  gridDelegate:
+                                      SliverGridDelegateWithMaxCrossAxisExtent(
+                                        maxCrossAxisExtent:
+                                            sizes[workspace.liveSize],
+                                        mainAxisSpacing: 12,
+                                        crossAxisSpacing: 12,
+                                      ),
+                                  itemCount: shown.length,
+                                  itemBuilder: (BuildContext context, int i) =>
+                                      _PresetButton(
+                                        workspace: workspace,
+                                        draft: draft,
+                                        id: shown[i],
+                                      ),
+                                ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
