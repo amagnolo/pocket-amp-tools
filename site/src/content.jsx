@@ -4,7 +4,7 @@ export const SITE = "https://vitoramaral10.github.io/pocket-amp-tools/";
 export const REPO = "https://github.com/vitoramaral10/pocket-amp-tools";
 export const LATEST = REPO + "/releases/latest";
 export const REPORT = REPO + "/issues/new/choose";
-export const VERSION = "0.9.0";
+export const VERSION = "0.10.0";
 
 const report = (label) => <a href={REPORT}>{label}</a>;
 

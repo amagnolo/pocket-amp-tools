@@ -2,7 +2,7 @@
 
 > Free, open source (GPL-3.0) desktop and Android app for the Pocket AMP guitar headphone-amp pedal, sold as the M-VAVE Pocket AMP, Donner Pocket AMP, Coolmusic PIXIE1 and New Bee SK17. It edits the pedal's 80 presets live, has a Live section with large preset buttons for switching presets while playing, loads NAM amp captures into the 20 AMP slots and IRs into the 20 CAB slots (with TONE3000 built in), syncs phone and computer without an account, and installs M-VAVE's official firmware (V1.05) on Windows, macOS, Linux and Android, backing up presets first. Community tool, not affiliated with any brand of the pedal.
 
-Current version: 0.9.0. Download: https://github.com/vitoramaral10/pocket-amp-tools/releases/latest
+Current version: 0.10.0. Download: https://github.com/vitoramaral10/pocket-amp-tools/releases/latest
 
 ## Guides
 
